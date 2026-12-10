@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210" height="46" viewBox="0 0 210 46" role="img" aria-label="LINKEDIN: in/sri-hari-34448b13a">
+<style>
+text{font-family:'JetBrains Mono','Fira Code',Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace}
+.in{opacity:0;animation:in .7s cubic-bezier(.2,.7,.2,1) 0.35s forwards}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.glow{animation:glow 2.6s ease-in-out 0.35s infinite}
+@keyframes glow{0%,100%{fill-opacity:.10}50%{fill-opacity:.28}}
+.arrow{animation:arrow 1.8s ease-in-out 0.35s infinite}
+@keyframes arrow{0%,100%{transform:translate(0,0)}50%{transform:translate(3px,-3px)}}
+.shine{animation:shine 5s ease-in-out 1.5499999999999998s infinite;transform:translateX(-60px)}
+@keyframes shine{0%{transform:translateX(-60px)}35%,100%{transform:translateX(270px)}}
+.edge{animation:edge 2.6s ease-in-out 0.35s infinite}
+@keyframes edge{0%,100%{stroke-opacity:.35}50%{stroke-opacity:.9}}
+.spin{transform-box:fill-box;transform-origin:center;animation:spin 3s ease-in-out infinite}
+@keyframes spin{0%,100%{transform:scaleX(1)}50%{transform:scaleX(-1)}}
+.flap{transform-box:fill-box;transform-origin:50% 0;animation:flap 2.4s ease-in-out infinite}
+@keyframes flap{0%,70%,100%{transform:scaleY(1)}85%{transform:scaleY(-.4)}}
+.cur{animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;opacity:1!important;transform:none!important}}
+</style>
+<defs><clipPath id="c"><rect x=".75" y=".75" width="208.5" height="44.5" rx="10"/></clipPath>
+<clipPath id="t"><rect x="49" y="25" width="0" height="14">
+<animate attributeName="width" values="0;7;13;19;25;31;37;43;49;55;61;67;73;79;85;91;97;103;109;115;121;127;160" dur="0.99s" begin="0.85s" calcMode="discrete" fill="freeze"/></rect></clipPath></defs>
+<g class="in">
+<rect x=".75" y=".75" width="208.5" height="44.5" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+<rect class="edge" x=".75" y=".75" width="208.5" height="44.5" rx="10" fill="none" stroke="#2f6fd0" stroke-width="1.2"/>
+<g clip-path="url(#c)"><g transform="skewX(-20)"><rect class="shine" x="0" y="-10" width="26" height="66" fill="#000" fill-opacity=".045"/></g></g>
+<rect class="glow" x="10" y="10" width="30" height="26" rx="7" fill="#2f6fd0"/>
+<rect x="17.5" y="15.5" width="15" height="15" rx="3" fill="#2f6fd0"/><text x="25" y="27.2" fill="#ffffff" font-size="10.5" font-weight="800" text-anchor="middle" font-family="Arial,Helvetica,sans-serif">in</text>
+<text x="50" y="20" fill="#24292f" font-size="11.5" font-weight="700" letter-spacing="1.6">LINKEDIN</text>
+<g clip-path="url(#t)"><text x="50" y="35" fill="#6e7781" font-size="10">in/sri-hari-34448b13a</text></g>
+<rect x="50" y="27" width="5" height="10" fill="#2f6fd0" opacity="0">
+<set attributeName="opacity" to="1" begin="0.85s"/>
+<animate attributeName="x" values="57;63;69;75;81;87;93;99;105;111;117;123;129;135;141;147;153;159;165;171;177" dur="0.94s" begin="0.85s" calcMode="discrete" fill="freeze"/>
+<set attributeName="opacity" to="0" begin="2.59s"/></rect>
+<g class="arrow"><path d="M186 27.0l7-7M188 20.0h5v5" fill="none" stroke="#2f6fd0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+</g>
+</svg>
