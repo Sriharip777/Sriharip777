@@ -17,7 +17,7 @@ text{font-family:'JetBrains Mono','Fira Code',Consolas,'SF Mono',Menlo,'DejaVu S
 <circle cx="78" cy="36" r="5.5" fill="#28c840"/>
 <text x="106.0" y="41.0" fill="#24292f" font-size="13" font-weight="400" letter-spacing="0" text-anchor="start">Sriharip777 / github.stats</text>
 <circle class="pulse" cx="820" cy="36" r="4" fill="#1a7f37"/>
-<text x="964.0" y="41.0" fill="#6e7781" font-size="12" font-weight="400" letter-spacing="0" text-anchor="end">updated 2026-12-11</text>
+<text x="964.0" y="41.0" fill="#6e7781" font-size="12" font-weight="400" letter-spacing="0" text-anchor="end">updated 2026-12-10</text>
 <line x1="28" y1="58" x2="972" y2="58" stroke="#d0d7de"/>
 <g class="r" style="--d:0.15s">
 <rect x="40.0" y="76" width="143" height="100" rx="10" fill="#f6f8fa" stroke="#d0d7de"/>
@@ -546,29 +546,29 @@ text{font-family:'JetBrains Mono','Fira Code',Consolas,'SF Mono',Menlo,'DejaVu S
 <text x="674.0" y="434.0" fill="#2f6fd0" font-size="11" font-weight="700" letter-spacing="2.6" text-anchor="start">TOP.LANGUAGES</text>
 <circle cx="680" cy="456" r="4.5" fill="#b07219"/>
 <text x="692.0" y="460.0" fill="#24292f" font-size="12" font-weight="400" letter-spacing="0" text-anchor="start">Java</text>
-<text x="942.0" y="460.0" fill="#57606a" font-size="11" font-weight="400" letter-spacing="0" text-anchor="end">68.7%</text>
+<text x="942.0" y="460.0" fill="#57606a" font-size="11" font-weight="400" letter-spacing="0" text-anchor="end">68.3%</text>
 <rect x="674" y="466" width="268" height="5" rx="2.5" fill="#e6eaef"/>
-<rect x="674" y="466" width="0" height="5" rx="2.5" fill="#b07219"><animate attributeName="width" from="0" to="184.1" dur="1.2s" begin="1.80s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".2 .7 .2 1"/></rect>
+<rect x="674" y="466" width="0" height="5" rx="2.5" fill="#b07219"><animate attributeName="width" from="0" to="183.0" dur="1.2s" begin="1.80s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".2 .7 .2 1"/></rect>
 <circle cx="680" cy="484" r="4.5" fill="#3178c6"/>
 <text x="692.0" y="488.0" fill="#24292f" font-size="12" font-weight="400" letter-spacing="0" text-anchor="start">TypeScript</text>
-<text x="942.0" y="488.0" fill="#57606a" font-size="11" font-weight="400" letter-spacing="0" text-anchor="end">22.1%</text>
+<text x="942.0" y="488.0" fill="#57606a" font-size="11" font-weight="400" letter-spacing="0" text-anchor="end">22.0%</text>
 <rect x="674" y="494" width="268" height="5" rx="2.5" fill="#e6eaef"/>
-<rect x="674" y="494" width="0" height="5" rx="2.5" fill="#3178c6"><animate attributeName="width" from="0" to="59.3" dur="1.2s" begin="1.95s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".2 .7 .2 1"/></rect>
+<rect x="674" y="494" width="0" height="5" rx="2.5" fill="#3178c6"><animate attributeName="width" from="0" to="58.9" dur="1.2s" begin="1.95s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".2 .7 .2 1"/></rect>
 <circle cx="680" cy="512" r="4.5" fill="#f1e05a"/>
 <text x="692.0" y="516.0" fill="#24292f" font-size="12" font-weight="400" letter-spacing="0" text-anchor="start">JavaScript</text>
 <text x="942.0" y="516.0" fill="#57606a" font-size="11" font-weight="400" letter-spacing="0" text-anchor="end">8.1%</text>
 <rect x="674" y="522" width="268" height="5" rx="2.5" fill="#e6eaef"/>
-<rect x="674" y="522" width="0" height="5" rx="2.5" fill="#f1e05a"><animate attributeName="width" from="0" to="21.7" dur="1.2s" begin="2.10s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".2 .7 .2 1"/></rect>
-<circle cx="680" cy="540" r="4.5" fill="#e34c26"/>
-<text x="692.0" y="544.0" fill="#24292f" font-size="12" font-weight="400" letter-spacing="0" text-anchor="start">HTML</text>
-<text x="942.0" y="544.0" fill="#57606a" font-size="11" font-weight="400" letter-spacing="0" text-anchor="end">0.4%</text>
+<rect x="674" y="522" width="0" height="5" rx="2.5" fill="#f1e05a"><animate attributeName="width" from="0" to="21.6" dur="1.2s" begin="2.10s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".2 .7 .2 1"/></rect>
+<circle cx="680" cy="540" r="4.5" fill="#3572A5"/>
+<text x="692.0" y="544.0" fill="#24292f" font-size="12" font-weight="400" letter-spacing="0" text-anchor="start">Python</text>
+<text x="942.0" y="544.0" fill="#57606a" font-size="11" font-weight="400" letter-spacing="0" text-anchor="end">0.6%</text>
 <rect x="674" y="550" width="268" height="5" rx="2.5" fill="#e6eaef"/>
-<rect x="674" y="550" width="0" height="5" rx="2.5" fill="#e34c26"><animate attributeName="width" from="0" to="3.0" dur="1.2s" begin="2.25s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".2 .7 .2 1"/></rect>
-<circle cx="680" cy="568" r="4.5" fill="#663399"/>
-<text x="692.0" y="572.0" fill="#24292f" font-size="12" font-weight="400" letter-spacing="0" text-anchor="start">CSS</text>
-<text x="942.0" y="572.0" fill="#57606a" font-size="11" font-weight="400" letter-spacing="0" text-anchor="end">0.3%</text>
+<rect x="674" y="550" width="0" height="5" rx="2.5" fill="#3572A5"><animate attributeName="width" from="0" to="3.0" dur="1.2s" begin="2.25s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".2 .7 .2 1"/></rect>
+<circle cx="680" cy="568" r="4.5" fill="#e34c26"/>
+<text x="692.0" y="572.0" fill="#24292f" font-size="12" font-weight="400" letter-spacing="0" text-anchor="start">HTML</text>
+<text x="942.0" y="572.0" fill="#57606a" font-size="11" font-weight="400" letter-spacing="0" text-anchor="end">0.4%</text>
 <rect x="674" y="578" width="268" height="5" rx="2.5" fill="#e6eaef"/>
-<rect x="674" y="578" width="0" height="5" rx="2.5" fill="#663399"><animate attributeName="width" from="0" to="3.0" dur="1.2s" begin="2.40s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".2 .7 .2 1"/></rect>
+<rect x="674" y="578" width="0" height="5" rx="2.5" fill="#e34c26"><animate attributeName="width" from="0" to="3.0" dur="1.2s" begin="2.40s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".2 .7 .2 1"/></rect>
 </g>
 <text x="500.0" y="628.0" fill="#6e7781" font-size="10" font-weight="400" letter-spacing="0" text-anchor="middle">auto-updated daily with GitHub Actions</text>
 </svg>
