@@ -5,7 +5,7 @@ Reads public data only: the REST API (set GITHUB_TOKEN for a higher rate limit)
 and the public contribution calendar. If anything fails, the old SVG is kept.
 """
 import datetime as dt
-import json, math, os, re, sys, urllib.request
+import base64, json, math, os, re, sys, urllib.request
 from xml.sax.saxutils import escape
 
 USER, OUT = sys.argv[1], sys.argv[2]
@@ -68,8 +68,9 @@ def streaks(days):
 
 # ------------------------------------------------------------------ drawing
 MONO = "'JetBrains Mono','Fira Code',Consolas,'SF Mono',Menlo,'DejaVu Sans Mono',monospace"
-BLUE, RED, YELLOW, GREEN = "#2f6fd0", "#d64545", "#b7791f", "#1a7f37"
-TXT, GREY, DIM, LINE, PANEL, CARD, BG = "#24292f", "#57606a", "#6e7781", "#d0d7de", "#f6f8fa", "#ffffff", "#ffffff"
+BLUE, RED, YELLOW, GREEN = "#8ab4ff", "#ff9b8f", "#f5d76e", "#7ee787"
+TXT, GREY, DIM, LINE, PANEL, CARD, BG = "#f3eeeb", "#ddd2cc", "#b9aba5", "#5e4d47", "#0e0a09", "#0e0a09", "#2b2321"
+BG_IMG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "stats-bg.jpg")
 LANG_COL = {"Java": "#b07219", "TypeScript": "#3178c6", "JavaScript": "#f1e05a", "HTML": "#e34c26", "CSS": "#663399",
             "Python": "#3572A5", "Kotlin": "#A97BFF", "Shell": "#89e051", "Dockerfile": "#384d54", "SCSS": "#c6538c",
             "Go": "#00ADD8", "C#": "#178600", "PHP": "#4F5D95", "Vue": "#41b883"}
@@ -83,7 +84,7 @@ def t(x, y, s, fill=TXT, size=13, weight=400, ls=0, anchor="start", extra=""):
 def label(x, y, s): t(x, y, s, fill=BLUE, size=11, weight=700, ls=2.6)
 
 def panel(x, y, w, h):
-    add(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="{PANEL}" stroke="{LINE}"/>')
+    add(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="{PANEL}" fill-opacity=".6" stroke="{LINE}" filter="url(#soft)"/>')
 
 def fmt(n): return f"{n:,}"
 
@@ -140,11 +141,15 @@ text{font-family:%s}
 @keyframes ping{from{transform:scale(1);opacity:.8}to{transform:scale(3.2);opacity:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;opacity:1!important}}
 </style>""" % MONO)
+    add('<defs><filter id="shadow" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity=".55"/></filter>'
+        '<filter id="soft" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#000" flood-opacity=".45"/></filter>'
+        f'<clipPath id="bgclip"><rect width="{W}" height="{H}" rx="22"/></clipPath></defs>')
     add(f'<rect width="{W}" height="{H}" rx="22" fill="{BG}"/>')
-    add(f'<rect x="10" y="10" width="{W-20}" height="{H-20}" rx="18" fill="{CARD}" stroke="{LINE}" stroke-width="1.5"/>')
-    for i, c in enumerate(["#ff5f57", "#febc2e", "#28c840"]):
-        add(f'<circle cx="{38+i*20}" cy="36" r="5.5" fill="{c}"/>')
-    t(106, 41, f"{USER} / github.stats", fill=TXT, size=13)
+    if os.path.exists(BG_IMG):
+        b64 = base64.b64encode(open(BG_IMG, "rb").read()).decode()
+        add(f'<image clip-path="url(#bgclip)" href="data:image/jpeg;base64,{b64}" x="0" y="0" width="{W}" height="{H}" preserveAspectRatio="none"/>')
+    add(f'<rect x="10" y="10" width="{W-20}" height="{H-20}" rx="18" fill="{CARD}" fill-opacity=".42" stroke="{LINE}" stroke-width="1.5" filter="url(#shadow)"/>')
+    t(36, 41, f"{USER} / github.stats", fill=TXT, size=13)
     add(f'<circle class="pulse" cx="{W-180}" cy="36" r="4" fill="{GREEN}"/>')
     t(W-36, 41, f"updated {today}", fill=DIM, size=12, anchor="end")
     add(f'<line x1="28" y1="58" x2="{W-28}" y2="58" stroke="{LINE}"/>')
@@ -162,7 +167,7 @@ text{font-family:%s}
         add(f'<g transform="translate({x+27},{ty+27})">{ICON[ic](col)}</g>')
         t(x+50, ty+24, name, fill=GREY, size=9.5, weight=700, ls=1.2)
         t(x+50, ty+37, sub, fill=DIM, size=9)
-        odometer(x+14, ty+76, val, size=24, color="#1f2328", delay=d+0.2)
+        odometer(x+14, ty+76, val, size=24, color="#f4eaea", delay=d+0.2)
         add(f'<rect x="{x+12}" y="{ty+th-10}" width="0" height="3" rx="1.5" fill="{col}">'
             f'<animate attributeName="width" from="0" to="{tw-24}" dur="1.2s" begin="{d+0.3:.2f}s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".2 .7 .2 1"/></rect>')
         add('</g>')
@@ -181,7 +186,7 @@ text{font-family:%s}
     mx = max(1, max(n for _, n in weeks)); top = max(4, math.ceil(mx / 4) * 4)
     for k in range(5):
         yy = gy + gh - gh * k / 4
-        add(f'<line x1="{gx}" y1="{yy:.1f}" x2="{gx+gw}" y2="{yy:.1f}" stroke="#e6eaef"/>')
+        add(f'<line x1="{gx}" y1="{yy:.1f}" x2="{gx+gw}" y2="{yy:.1f}" stroke="#3a302d"/>')
         t(gx-8, yy+4, int(top*k/4), fill=DIM, size=9, anchor="end")
     pts = [(gx + gw * i / (len(weeks)-1), gy + gh - gh * n / top) for i, (_, n) in enumerate(weeks)]
     def smooth(p):
@@ -214,11 +219,11 @@ text{font-family:%s}
     cx, cy, r = RX+78, py+112, 50
     frac = cur / longest if longest else 0
     circ = 2 * math.pi * r
-    add(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="#e6eaef" stroke-width="9"/>')
+    add(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="#3a302d" stroke-width="9"/>')
     add(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{YELLOW}" stroke-width="9" stroke-linecap="round" '
         f'stroke-dasharray="{circ:.1f}" stroke-dashoffset="{circ:.1f}" transform="rotate(-90 {cx} {cy})">'
         f'<animate attributeName="stroke-dashoffset" from="{circ:.1f}" to="{circ*(1-frac):.1f}" dur="1.6s" begin="1.4s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".2 .7 .2 1"/></circle>')
-    odometer(cx - len(str(cur))*0.6*30/2, cy+8, cur, size=30, color="#1f2328", delay=1.4)
+    odometer(cx - len(str(cur))*0.6*30/2, cy+8, cur, size=30, color="#f4eaea", delay=1.4)
     t(cx, cy+26, "days", fill=DIM, size=10, anchor="middle")
     sx = RX+152
     t(sx, py+70, "CURRENT", fill=YELLOW, size=10, weight=700, ls=1.5)
@@ -236,7 +241,7 @@ text{font-family:%s}
     label(LX+18, hy+26, "CONTRIBUTION.MAP")
     nz = sorted(n for _, n in seq if n > 0)
     q = [nz[int(len(nz)*f)] for f in (.25, .5, .75)] if nz else [1, 2, 3]
-    shades = ["#ebedf0", "#c6dbf7", "#8fb8ee", "#4f8fdc", BLUE]
+    shades = ["#2a2321", "#1f3a66", "#2f5fa8", "#5a8fe0", BLUE]
     def lvl(n):
         if n <= 0: return 0
         return 1 + sum(n > v for v in q)
@@ -275,7 +280,7 @@ text{font-family:%s}
         add(f'<circle cx="{RX+24}" cy="{y-4}" r="4.5" fill="{col}"/>')
         t(RX+36, y, lang, fill=TXT, size=12)
         t(RX+RW-18, y, f"{pct:.1f}%", fill=GREY, size=11, anchor="end")
-        add(f'<rect x="{RX+18}" y="{y+6}" width="{RW-36}" height="5" rx="2.5" fill="#e6eaef"/>')
+        add(f'<rect x="{RX+18}" y="{y+6}" width="{RW-36}" height="5" rx="2.5" fill="#3a302d"/>')
         add(f'<rect x="{RX+18}" y="{y+6}" width="0" height="5" rx="2.5" fill="{col}">'
             f'<animate attributeName="width" from="0" to="{max(3, (RW-36)*pct/100):.1f}" dur="1.2s" begin="{1.8 + i*0.15:.2f}s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".2 .7 .2 1"/></rect>')
     add('</g>')

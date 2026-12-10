@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <img src="https://komarev.com/ghpvc/?username=sriharip777&label=PROFILE%20VIEWS&color=2f6fd0&style=flat-square" alt="Profile views" />
+  <img src="https://komarev.com/ghpvc/?username=sriharip777&label=PROFILE%20VIEWS&color=5e4d47&style=flat-square" alt="Profile views" />
 </p>
 
 <p align="center">
